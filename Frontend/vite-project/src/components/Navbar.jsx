@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
 import Login from "./Login";
 import Logout from "./Logout";
-import {useAuth} from "../context/AuthProvider";
+import { Link } from "react-router-dom";
+
+import { useAuth } from "../context/AuthProvider";
 
 function Navbar() {
   const [authUser, setAuthUser] = useAuth();
@@ -27,9 +29,11 @@ function Navbar() {
       <li>
         <a href="/">Home</a>
       </li>
+
       <li>
-        <a href="/course">Course</a>
+        <Link to="/course">Course</Link>
       </li>
+
       <li>
         <a>About</a>
       </li>

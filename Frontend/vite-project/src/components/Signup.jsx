@@ -106,9 +106,9 @@ function Signup() {
         localStorage.setItem("Users", JSON.stringify(res.data.user));
       })
       .catch((err) => {
-        if (err.response) {
+        if (err.response) {   
           console.log(err);
-          alert.error("Error: " + err.response.data.message);
+          toast.error("Error: " + err.response.data.message);
         }
       });
   };

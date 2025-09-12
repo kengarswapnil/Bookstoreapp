@@ -1,26 +1,24 @@
 import React from "react";
 import Cards from "./Cards";
 import { Link } from "react-router-dom";
-import { useState, useEffect } from "react";   // ✅ Import useState and useEffect
-import axios from "axios";     
+import { useState, useEffect } from "react"; // ✅ Import useState and useEffect
+import axios from "axios";
 
 function Course() {
-  const [book,setbook]=useState([])
-    useEffect(()=>{
-      const getbook = async()=>{
-        try{
+  const [book, setbook] = useState([]);
+  useEffect(() => {
+    const getbook = async () => {
+      try {
         const res = await axios.get("http://localhost:3000/book");
-        console.log(res.data);
-        setbook(res.data)
-        }catch(error){
-               console.log(error)
-        }
-  
+        console.log("📚 Books from backend:", res.data);
+        setbook(res.data);
+      } catch (error) {
+        console.log(error);
       }
-      getbook();
-    
-    },[]);
-  
+    };
+    getbook();
+  }, []);
+
   return (
     <>
       <div className="max-w-screen-2xl container mx-auto md:px-20 px-4 ">
@@ -39,12 +37,12 @@ function Course() {
             <button className="bg-pink-500 text-white py-2 px-4 rounded-md hover:bg-pink-700 duration-300 mt-5">
               Back
             </button>
-          </Link>  
+          </Link>
         </div>
         <div className=" grid grid-cols-1 md:grid-cols-3 py-10">
-          {book.map((item) => {
-            return <Cards key={item.id} item={item} />;
-          })}
+          {book.map((item) => (
+            <Cards key={item._id} item={item} />
+          ))}
         </div>
       </div>
     </>

@@ -4,10 +4,7 @@ import Navbar from "../components/Navbar";
 import Course from "../components/Course";
 // import { set } from "mongoose";
 
-
 function Courese() {
-
-  
   return (
     <div>
       <Navbar />
